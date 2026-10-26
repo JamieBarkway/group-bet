@@ -1,0 +1,20 @@
+{
+  "crons": [
+    {
+      "path": "/api/worst-pick/reminder",
+      "schedule": "0 11 * * 6"
+    },
+    {
+      "path": "/api/worst-pick/reminder",
+      "schedule": "0 12 * * 6"
+    },
+    {
+      "path": "/api/worst-pick/reminder",
+      "schedule": "0 16 * * 2"
+    },
+    {
+      "path": "/api/worst-pick/reminder",
+      "schedule": "0 17 * * 2"
+    }
+  ]
+}

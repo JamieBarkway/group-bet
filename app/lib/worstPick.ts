@@ -21,6 +21,7 @@ export type WorstPickWeek = {
   votes: WorstPickVote[];
   locked: boolean;
   revealed: boolean;
+  reminderSentForKickoff?: string;
   worstPick: string | null;
   tiedWith: string[];
   fined: boolean;

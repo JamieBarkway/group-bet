@@ -115,14 +115,6 @@ export async function POST(req: Request) {
       );
     }
 
-    const previousVote = getPreviousVote(weeks, week, username);
-    if (previousVote?.votedFor === votedFor) {
-      return NextResponse.json(
-        { error: `You picked ${votedFor} last time. Pick someone else.` },
-        { status: 400 },
-      );
-    }
-
     entry.votes = entry.votes.filter((v) => v.voter !== username);
     entry.votes.push({
       voter: username,
