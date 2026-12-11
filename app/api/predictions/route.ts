@@ -5,10 +5,10 @@ import { NextResponse } from "next/server";
 const DATA_PATH = path.join(process.cwd(), "app/data", "picks.json");
 
 async function sendTelegramNotification(message: string) {
-  const token = "7771975489:AAGVi4mSjqBXccJvUmJi0CYfhuM1wrwQK74";
-  const chatId = "-5098513631XXXXX";
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!token || !chatId) {
-    console.log("Telegram not configured, skipping notification");
+    console.error("Telegram not configured, skipping notification");
     return;
   }
   try {

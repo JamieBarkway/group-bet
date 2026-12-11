@@ -10,10 +10,10 @@ import {
 
 // Telegram notification helper (copied from predictions/route.ts)
 async function sendTelegramNotification(message: string) {
-  const token = "7771975489:AAGVi4mSjqBXccJvUmJi0CYfhuM1wrwQK74";
-  const chatId = "-5098513631xXXXX"; // Replace with your actual chat ID
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!token || !chatId) {
-    console.log("Telegram not configured, skipping notification");
+    console.error("Telegram not configured, skipping notification");
     return;
   }
   try {

@@ -1,5 +1,9 @@
-const TOKEN = "7771975489:AAGVi4mSjqBXccJvUmJi0CYfhuM1wrwQK74";
-const CHAT_ID = "-5098513631";
+const TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+const CHAT_ID = process.env.TELEGRAM_CHAT_ID;
+
+if (!TOKEN || !CHAT_ID) {
+  throw new Error("TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID must be configured");
+}
 
 async function sendMessage(text) {
   const res = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
