@@ -226,6 +226,8 @@ export default function Leaderboard({
       </div>
     );
 
+  const sortedData = getSortedData();
+
   return (
     <div className="mb-12">
       <h2 className="text-4xl font-bold text-white mb-6 flex items-center gap-2">
@@ -362,7 +364,7 @@ export default function Leaderboard({
               </tr>
             </thead>
             <tbody>
-              {getSortedData().map((u, index) => (
+              {sortedData.map((u, index) => (
                 <tr
                   key={u.user}
                   className={`border-b border-slate-700 transition-colors ${
@@ -377,8 +379,10 @@ export default function Leaderboard({
                     {index === 0 && "🥇"}
                     {index === 1 && "🥈"}
                     {index === 2 && "🥉"}
-                    {index === 5 && "💩"}
-                    {index > 2 && index !== 5 && `${index + 1}.`}
+                    {index === sortedData.length - 1 && "💩"}
+                    {index > 2 &&
+                      index !== sortedData.length - 1 &&
+                      `${index + 1}.`}
                   </td>
                   <td className="sticky left-[32px] md:left-[48px] z-10 px-2 md:px-6 py-2 md:py-4 text-xs md:text-sm font-medium text-white bg-slate-800">
                     {u.user}

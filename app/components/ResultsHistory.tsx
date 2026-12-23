@@ -380,8 +380,11 @@ export default function ResultsHistory({
     "Clarky",
     "Zander",
   ];
-  const turnForWeek = (weekIndex: number) =>
-    turnOrder[weekIndex % turnOrder.length];
+  const turnForWeek = (weekIndex: number) => {
+    const scheduledWeekIndex =
+      weekIndex === 21 ? 20 : weekIndex > 21 ? weekIndex - 1 : weekIndex;
+    return turnOrder[scheduledWeekIndex % turnOrder.length];
+  };
 
   // Determine which rounds everyone won
   const allWinRounds = new Set<number>();
