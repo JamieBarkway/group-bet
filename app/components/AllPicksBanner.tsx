@@ -251,8 +251,11 @@ export default function AllPicksBanner({
     "Clarky",
     "Zander",
   ];
-  const turnForWeek = (weekIndex: number) =>
-    turnOrder[(weekIndex - 1) % turnOrder.length];
+  const turnForWeek = (weekIndex: number) => {
+    const scheduledWeek =
+      weekIndex === 22 ? 21 : weekIndex > 22 ? weekIndex - 1 : weekIndex;
+    return turnOrder[(scheduledWeek - 1) % turnOrder.length];
+  };
   const nextPlayer = turnForWeek(currentRound);
   const isMyTurn = nextPlayer === selectedPlayer;
   const betPlaced = betStatus?.placedBy;
